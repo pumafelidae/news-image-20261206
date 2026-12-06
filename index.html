@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Sunday Ledger — Sunday 6 December 2026</title>
+<style>
+  /* THE SUNDAY LEDGER — one cohesive palette, used in every section.
+     paper #F5F0E6 · ink #1C2B2A · terracotta #B4552D (single accent)
+     deep teal #2F6B62 · muted #6B7268 · hairline #D9D0BF
+     tints: teal #DCE7E2 · terra #F0DED2 · sand #EAE2D2 */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1024px; height:1024px; background:#F5F0E6; overflow:hidden;
+    font-family:"Noto Sans","DejaVu Sans",Arial,sans-serif; color:#1C2B2A; }
+  .page { padding:12px 14px 8px; }
+  .serif { font-family:"Noto Serif","DejaVu Serif",Georgia,serif; }
+  .mono { font-family:"DejaVu Sans Mono",monospace; }
+
+  /* ---- masthead ---- */
+  .mast { background:#1C2B2A; color:#F5F0E6; padding:7px 16px 6px;
+    display:flex; justify-content:space-between; align-items:flex-end; }
+  .mast h1 { font-size:30px; line-height:1; letter-spacing:2.5px; font-weight:700; }
+  .mast .tag { font-size:9px; letter-spacing:3px; color:#C9BFA9; margin-top:5px; }
+  .mast .date { text-align:right; }
+  .mast .date .d1 { font-size:10px; letter-spacing:3px; color:#C9BFA9; }
+  .mast .date .d2 { font-size:19px; font-weight:700; color:#E8A87C; letter-spacing:1px; margin-top:2px; }
+  .mast .date .d3 { font-size:8.5px; letter-spacing:1.5px; color:#C9BFA9; margin-top:3px; }
+  .rule { height:3px; background:#B4552D; }
+
+  /* ---- lead ---- */
+  .lead { display:flex; gap:16px; padding:10px 2px 8px; border-bottom:1px solid #D9D0BF; }
+  .lead-text { width:592px; }
+  .eyebrow { font-size:9.5px; letter-spacing:2.5px; color:#B4552D; font-weight:700; }
+  .lead-text h2 { font-size:40px; line-height:1.02; font-weight:700; margin:6px 0 7px; }
+  .lead-text .deck { font-size:12.5px; line-height:1.45; color:#3A4743; }
+  .lead-text .deck b { color:#1C2B2A; }
+  .chips { display:flex; gap:8px; margin-top:8px; }
+  .chip { border:1px solid #B4552D; color:#B4552D; font-size:9px; letter-spacing:1px;
+    font-weight:700; padding:4px 8px; border-radius:2px; }
+  .chip.fill { background:#B4552D; color:#F5F0E6; }
+  .lead-scene { width:384px; height:176px; background:#DCE7E2; position:relative; overflow:hidden; }
+
+  /* ---- heroes ---- */
+  .heroes { display:flex; gap:14px; padding:7px 2px; border-bottom:1px solid #D9D0BF; }
+  .hero { width:322px; }
+  .hero .scene { height:72px; position:relative; overflow:hidden; margin-bottom:6px; }
+  .hero h3 { font-size:16.5px; line-height:1.15; font-weight:700; margin:4px 0 4px; }
+  .hero p { font-size:10.8px; line-height:1.42; color:#3A4743; }
+  .hero p b { color:#1C2B2A; }
+
+  /* ---- numbers strip ---- */
+  .strip { background:#1C2B2A; color:#F5F0E6; display:flex; margin:5px 0;
+    padding:6px 4px; }
+  .cell { flex:1; text-align:center; border-left:1px solid #3A4A45; }
+  .cell:first-child { border-left:none; }
+  .cell .n { font-size:19px; font-weight:700; }
+  .cell .n em { font-style:normal; color:#E8A87C; font-size:12px; }
+  .cell .l { font-size:8px; letter-spacing:1.5px; color:#C9BFA9; margin-top:2px; }
+
+  /* ---- grid ---- */
+  .grid-head { display:flex; justify-content:space-between; font-size:9px;
+    letter-spacing:2px; color:#B4552D; font-weight:700; padding:2px 2px 7px; }
+  .grid-head span:last-child { color:#6B7268; letter-spacing:1px; font-weight:400; }
+  .grid { display:flex; flex-wrap:wrap; gap:6px; }
+  .card { width:192.8px; height:118px; background:#FBF8F1; border:1px solid #D9D0BF;
+    padding:7px 9px; position:relative; }
+  .card .ic { width:22px; height:22px; margin-bottom:5px; }
+  .card .eb { font-size:8px; letter-spacing:1.8px; color:#B4552D; font-weight:700; }
+  .card h4 { font-size:12.5px; line-height:1.2; font-weight:700; margin:3px 0 3px; }
+  .card p { font-size:10.3px; line-height:1.38; color:#3A4743; }
+  .card p b { color:#1C2B2A; }
+  .card .due { position:absolute; top:8px; right:8px; font-size:7.5px; letter-spacing:1px;
+    font-weight:700; color:#F5F0E6; background:#B4552D; padding:2px 5px; border-radius:2px; }
+
+  /* ---- map row ---- */
+  .maprow { display:flex; gap:12px; padding:4px 2px 0; }
+  .mapbox { width:368px; height:148px; position:relative; flex:none; }
+  .mapbox img { width:368px; height:148px; display:block; }
+  .pin { position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px;
+    background:#B4552D; color:#F5F0E6; border:1.5px solid #F5F0E6; border-radius:50%;
+    font-size:7.5px; font-weight:700; text-align:center; line-height:9.5px; }
+  .mapcol { width:316px; flex:none; }
+  .mapcol h5, .duecol h5 { font-size:9px; letter-spacing:2px; color:#B4552D; margin-bottom:6px; }
+  .idx { columns:2; column-gap:14px; font-size:9.3px; line-height:1.5; color:#3A4743; }
+  .idx b { color:#B4552D; }
+  .duecol { flex:1; }
+  .dueitem { display:flex; gap:8px; align-items:baseline; padding:4.5px 0;
+    border-bottom:1px solid #E4DCCB; font-size:10.3px; }
+  .dueitem .t { font-weight:700; color:#B4552D; font-size:10px; white-space:nowrap; }
+  .dueitem:last-child { border-bottom:none; }
+
+  /* ---- timeline + footer ---- */
+  .tl { margin-top:4px; border-top:1px solid #D9D0BF; padding-top:5px; }
+  .tl h5 { font-size:9px; letter-spacing:2px; color:#B4552D; margin-bottom:5px; }
+  .tl .ticks { display:flex; justify-content:space-between; }
+  .tick { font-size:9.3px; color:#3A4743; text-align:center; }
+  .tick b { color:#B4552D; display:block; font-size:9.5px; }
+  .foot { margin-top:5px; border-top:1px solid #D9D0BF; padding-top:4px;
+    font-size:8.3px; line-height:1.45; color:#6B7268; }
+  .foot b { color:#1C2B2A; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="mast">
+    <div>
+      <h1 class="serif">THE SUNDAY LEDGER</h1>
+      <div class="tag">WORLD NEWS &middot; ONE PAGE &middot; ONE DAY</div>
+    </div>
+    <div class="date">
+      <div class="d1">SUNDAY</div>
+      <div class="d2 serif">6 DECEMBER 2026</div>
+      <div class="d3">EDITION 06 &middot; 14 VERIFIED STORIES</div>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="lead">
+    <div class="lead-text">
+      <div class="eyebrow">LEAD &mdash; JUSTICE &middot; FORT HOOD, TEXAS</div>
+      <h2 class="serif">Firing squad<br>at Fort Hood</h2>
+      <p class="deck">Nidal Hasan is executed &mdash; the <b>first US military execution
+      since 1961</b>, and the first by firing squad since 1945. He murdered
+      <b>13 people</b> at the Texas base in 2009.</p>
+      <div class="chips">
+        <span class="chip fill">PRONOUNCED DEAD 13:17 CST</span>
+        <span class="chip">FIRST SINCE 1961</span>
+        <span class="chip">14 ON THE SQUAD</span>
+      </div>
+    </div>
+    <div class="lead-scene">
+      <svg width="384" height="176" viewBox="0 0 384 176" xmlns="http://www.w3.org/2000/svg">
+        <rect width="384" height="176" fill="#DCE7E2"/>
+        <circle cx="318" cy="42" r="26" fill="#E8A87C" opacity="0.55"/>
+        <rect x="0" y="128" width="384" height="48" fill="#2F6B62"/>
+        <rect x="0" y="128" width="384" height="4" fill="#1C2B2A"/>
+        <g fill="#1C2B2A">
+          <rect x="40" y="88" width="120" height="40"/>
+          <rect x="52" y="98" width="14" height="18" fill="#DCE7E2"/>
+          <rect x="76" y="98" width="14" height="18" fill="#DCE7E2"/>
+          <rect x="100" y="98" width="14" height="18" fill="#DCE7E2"/>
+          <rect x="124" y="98" width="14" height="18" fill="#DCE7E2"/>
+          <rect x="36" y="82" width="128" height="6"/>
+        </g>
+        <g>
+          <rect x="216" y="18" width="3" height="110" fill="#1C2B2A"/>
+          <rect x="219" y="24" width="64" height="34" fill="#B4552D"/>
+          <rect x="219" y="24" width="64" height="5" fill="#F5F0E6"/>
+          <rect x="219" y="36" width="64" height="4" fill="#F5F0E6"/>
+          <rect x="219" y="47" width="64" height="5" fill="#F5F0E6"/>
+          <rect x="219" y="24" width="26" height="20" fill="#1C2B2A"/>
+        </g>
+        <g stroke="#1C2B2A" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M300 128 L300 100 M300 100 L318 88 M300 100 L284 90"/>
+        </g>
+        <text x="16" y="168" font-family="DejaVu Sans Mono,monospace" font-size="9"
+              letter-spacing="2" fill="#F5F0E6">FORT HOOD &mdash; THE FLAG AT HALF-MAST</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="heroes">
+    <div class="hero">
+      <div class="scene">
+        <svg width="322" height="82" viewBox="0 0 322 82" xmlns="http://www.w3.org/2000/svg">
+          <rect width="322" height="82" fill="#F0DED2"/>
+          <circle cx="272" cy="20" r="14" fill="#E8A87C"/>
+          <g fill="#1C2B2A">
+            <rect x="0" y="58" width="322" height="24"/>
+            <rect x="18" y="34" width="26" height="24"/><rect x="52" y="26" width="20" height="32"/>
+            <rect x="80" y="40" width="30" height="18"/><rect x="120" y="30" width="14" height="28"/>
+            <rect x="140" y="44" width="34" height="14"/>
+            <rect x="196" y="22" width="6" height="36"/><circle cx="199" cy="18" r="5"/>
+            <rect x="230" y="36" width="24" height="22"/><rect x="262" y="44" width="30" height="14"/>
+          </g>
+          <path d="M30 52 Q 90 6 168 30" stroke="#B4552D" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <circle cx="168" cy="30" r="4" fill="#B4552D"/>
+          <path d="M168 30 l6 -8 M168 30 l9 -1 M168 30 l6 7" stroke="#B4552D" stroke-width="1.6" fill="none"/>
+        </svg>
+      </div>
+      <div class="eyebrow">HERO &mdash; WAR &middot; YEMEN / SAUDI ARABIA</div>
+      <h3 class="serif">War returns to the Gulf</h3>
+      <p>The coalition&rsquo;s <b>&ldquo;decisive response&rdquo;</b>: launchers
+      hit in Sanaa and Dhamar. The Houthis fire on Jazan port and threaten Riyadh.</p>
+    </div>
+    <div class="hero">
+      <div class="scene">
+        <svg width="322" height="82" viewBox="0 0 322 82" xmlns="http://www.w3.org/2000/svg">
+          <rect width="322" height="82" fill="#EAE2D2"/>
+          <path d="M0 62 L70 18 L140 62 Z" fill="#2F6B62"/>
+          <path d="M90 62 L180 8 L268 62 Z" fill="#1C2B2A"/>
+          <path d="M200 62 L258 28 L322 62 Z" fill="#5F7A6E"/>
+          <circle cx="52" cy="18" r="11" fill="#E8A87C"/>
+          <g stroke="#1C2B2A" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M150 62 L150 34 M150 34 L138 44 M150 34 L162 44 M142 62 L142 46 L158 46 L158 62"/>
+          </g>
+          <rect x="176" y="54" width="34" height="8" fill="#B4552D"/>
+          <circle cx="184" cy="62" r="4" fill="#1C2B2A"/><circle cx="202" cy="62" r="4" fill="#1C2B2A"/>
+        </svg>
+      </div>
+      <div class="eyebrow">HERO &mdash; SIEGE &middot; REKO DIQ, PAKISTAN</div>
+      <h3 class="serif">Siege ends at Reko Diq</h3>
+      <p><b>8 hostages dead</b> &mdash; five Pakistanis, two South Africans, one
+      Australian. The army evacuates <b>1,000+</b>; all seven gunmen killed.</p>
+    </div>
+    <div class="hero">
+      <div class="scene">
+        <svg width="322" height="82" viewBox="0 0 322 82" xmlns="http://www.w3.org/2000/svg">
+          <rect width="322" height="82" fill="#DCE7E2"/>
+          <circle cx="46" cy="22" r="13" fill="#E8A87C"/>
+          <path d="M0 52 Q 110 44 200 54 T 322 50 L322 82 L0 82 Z" fill="#2F6B62"/>
+          <path d="M0 62 Q 120 56 220 64 T 322 60 L322 82 L0 82 Z" fill="#1C2B2A" opacity="0.85"/>
+          <g>
+            <rect x="235" y="34" width="5" height="18" fill="#F5F0E6" stroke="#1C2B2A" stroke-width="1.2"/>
+            <path d="M237.5 34 c-4 -6 4 -8 0 -14 c4 6 -4 8 0 14" fill="#B4552D"/>
+            <rect x="261" y="30" width="5" height="22" fill="#F5F0E6" stroke="#1C2B2A" stroke-width="1.2"/>
+            <path d="M263.5 30 c-4 -6 4 -8 0 -14 c4 6 -4 8 0 14" fill="#B4552D"/>
+            <rect x="287" y="36" width="5" height="16" fill="#F5F0E6" stroke="#1C2B2A" stroke-width="1.2"/>
+            <path d="M289.5 36 c-4 -6 4 -8 0 -14 c4 6 -4 8 0 14" fill="#B4552D"/>
+          </g>
+        </svg>
+      </div>
+      <div class="eyebrow">HERO &mdash; REMEMBRANCE &middot; BONDI BEACH</div>
+      <h3 class="serif">Bondi, one year on</h3>
+      <p><b>15,000 people</b> are expected at today&rsquo;s commemoration of the
+      <b>15 killed</b> at the Hanukkah celebration on 14 December 2025.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="cell"><div class="n serif">$43,135 <em>&minus;3.5%</em></div><div class="l">BITCOIN &middot; 01:05 UTC</div></div>
+    <div class="cell"><div class="n serif">$1,338 <em>&minus;5.1%</em></div><div class="l">ETHER &middot; 01:05 UTC</div></div>
+    <div class="cell"><div class="n serif">8 <em>DEAD</em></div><div class="l">REKO DIQ HOSTAGES</div></div>
+    <div class="cell"><div class="n serif">1,000+</div><div class="l">EVACUATED &middot; REKO DIQ</div></div>
+    <div class="cell"><div class="n serif">1,146,474</div><div class="l">GAMBIA VOTERS</div></div>
+    <div class="cell"><div class="n serif">1:23.956</div><div class="l">HADJAR POLE &middot; ABU DHABI</div></div>
+  </div>
+
+  <div class="grid-head"><span>THE DAY IN BRIEF &mdash; 10 STORIES</span><span>ALL VERIFIED AGAINST PRIMARY SOURCES FOR 6 DECEMBER 2026</span></div>
+  <div class="grid">
+    <div class="card">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#B4552D" stroke="#B4552D"/></svg>
+      <div class="eb">AFRICA &middot; VOTE</div>
+      <h4>Gambia counts the marbles</h4>
+      <p>Result due tonight. <b>1,146,474 voters.</b> Barrow seeks a 3rd term.</p>
+    </div>
+    <div class="card"><span class="due">DUE 20:00 WIB</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 L8 16 L10 12 L14 12 L16 16 L20 16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M4 16 L3 13 L6 12 M20 16 L21 13 L18 12" /><path d="M12 5 L13.5 8 L12 9.5 L10.5 8 Z" fill="#B4552D" stroke="#B4552D"/></svg>
+      <div class="eb">SPORT &middot; FORMULA 1</div>
+      <h4>Hadjar on pole in Abu Dhabi</h4>
+      <p>Maiden pole, <b>1:23.956</b>. Antonelli already champion on 427 points.</p>
+    </div>
+    <div class="card"><span class="due">DUE TODAY</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 L6 20 M6 4 L15 6 L9 10 L15 14 L6 16"/><path d="M15 6 L17 4 M9 10 L7 12" stroke="#B4552D"/></svg>
+      <div class="eb">SPORT &middot; CHESS</div>
+      <h4>Game 10: Gukesh must win</h4>
+      <p>Champion has White, trails Sindarov <b>5.5&ndash;3.5</b> after Game 9&rsquo;s 41-move draw.</p>
+    </div>
+    <div class="card"><span class="due">DUE 23:30 WIB</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7 L15 10 L13.5 14 L10.5 14 L9 10 Z" fill="#B4552D" stroke="#B4552D" stroke-width="1"/><path d="M12 3 L12 7 M15 10 L19 9 M13.5 14 L16 18 M10.5 14 L8 18 M9 10 L5 9"/></svg>
+      <div class="eb">SPORT &middot; FOOTBALL</div>
+      <h4>North London derby tonight</h4>
+      <p>Spurs v Arsenal, <b>23:30 WIB</b>. Newcastle v Sunderland, 21:00 WIB.</p>
+    </div>
+    <div class="card">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13 A8 8 0 1 1 11 4"/><path d="M20 4 L20 9 L15 9" stroke="#B4552D"/><circle cx="12" cy="12" r="1.4" fill="#B4552D" stroke="#B4552D"/></svg>
+      <div class="eb">SPORT &middot; OVERNIGHT</div>
+      <h4>City held by Brentford</h4>
+      <p><b>Brentford 1&ndash;1 Man City</b>; Forest&ndash;Brighton 0&ndash;0 in the small hours, WIB.</p>
+    </div>
+    <div class="card"><span class="due">DUE TODAY</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21 L5 5 M5 5 L19 5"/><path d="M5 5 L17 8 L5 11 Z" fill="#B4552D" stroke="#B4552D" stroke-width="1"/><circle cx="17" cy="18" r="2.4"/></svg>
+      <div class="eb">SPORT &middot; GOLF</div>
+      <h4>Niemann leads Aus Open</h4>
+      <p>Leads by <b>four</b> into today&rsquo;s final round; McIlroy nine back.</p>
+    </div>
+    <div class="card"><span class="due">DUE TODAY</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 L9 6 L13 12 L16 8 L21 19 Z"/><circle cx="18" cy="5" r="2" stroke="#B4552D"/><path d="M3 19 L21 19"/></svg>
+      <div class="eb">SPORT &middot; SKI</div>
+      <h4>Beaver Creek giant slalom</h4>
+      <p>Today&rsquo;s race follows Haaser&rsquo;s super-G win by <b>0.17s</b> over Odermatt.</p>
+    </div>
+    <div class="card">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L19 6 L19 12 C19 17 15.5 20 12 21 C8.5 20 5 17 5 12 L5 6 Z"/><path d="M9 12 L11 14 L15 10" stroke="#B4552D"/></svg>
+      <div class="eb">INDIA &middot; SECURITY</div>
+      <h4>Police chiefs&rsquo; meet ends</h4>
+      <p>Three-day DGP conference closes today in <b>Tirupati</b>, 4&ndash;6 December.</p>
+    </div>
+    <div class="card">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L10 8 L14 13 L17 10 L20 18 Z"/><path d="M10 8 L11.5 5.5 L13 8" stroke="#B4552D"/><circle cx="19" cy="5" r="1.6" fill="#B4552D" stroke="#B4552D"/></svg>
+      <div class="eb">JAPAN &middot; MOUNTAIN</div>
+      <h4>Fuji climbs to be curbed</h4>
+      <p>Japan moves on off-season ascents; Shizuoka to <b>fine unregistered climbers</b>.</p>
+    </div>
+    <div class="card">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1C2B2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L4 14 L9 14 L9 10 L14 10 L14 6 L20 6"/><path d="M4 20 L20 20" stroke="#B4552D"/><path d="M7 8 L12 4" stroke="#B4552D"/></svg>
+      <div class="eb">MARKETS &middot; CRYPTO</div>
+      <h4>Bitcoin slips under $44k</h4>
+      <p><b>$43,135 at 01:05 UTC, &minus;3.5%</b> in a day; Ether $1,338, &minus;5.1%.</p>
+    </div>
+  </div>
+
+  <div class="maprow">
+    <div class="mapbox">
+      <img src="map.svg" alt="World map">
+      <span class="pin" style="left:22.8%;top:51.0%">1</span>
+      <span class="pin" style="left:62.3%;top:61.9%">2</span>
+      <span class="pin" style="left:67.2%;top:52.4%">3</span>
+      <span class="pin" style="left:92.0%;top:95.9%">4</span>
+      <span class="pin" style="left:45.4%;top:63.2%">5</span>
+      <span class="pin" style="left:65.2%;top:55.6%">6</span>
+      <span class="pin" style="left:50.0%;top:36.9%">7</span>
+      <span class="pin" style="left:90.3%;top:98.8%">8</span>
+      <span class="pin" style="left:20.4%;top:45.2%">9</span>
+      <span class="pin" style="left:72.1%;top:63.1%">10</span>
+      <span class="pin" style="left:88.5%;top:48.1%">11</span>
+    </div>
+    <div class="mapcol">
+      <h5>WHERE TODAY HAPPENED &mdash; PIN INDEX</h5>
+      <div class="idx">
+        <div><b>1</b> Fort Hood &mdash; execution</div>
+        <div><b>2</b> Sanaa + Jazan &mdash; strikes</div>
+        <div><b>3</b> Reko Diq &mdash; siege ends</div>
+        <div><b>4</b> Bondi &mdash; one year on</div>
+        <div><b>5</b> Banjul &mdash; count under way</div>
+        <div><b>6</b> Yas Marina &mdash; F1 finale</div>
+        <div><b>7</b> London &mdash; derbies</div>
+        <div><b>8</b> Kingston Heath &mdash; golf</div>
+        <div><b>9</b> Beaver Creek &mdash; slalom</div>
+        <div><b>10</b> Tirupati &mdash; police meet</div>
+        <div><b>11</b> Mt. Fuji &mdash; climb curbs</div>
+      </div>
+    </div>
+    <div class="duecol">
+      <h5>DUE TODAY</h5>
+      <div class="dueitem"><span class="t">20:00 WIB</span><span>Abu Dhabi GP &mdash; 58 laps, Yas Marina</span></div>
+      <div class="dueitem"><span class="t">21:00 WIB</span><span>Newcastle v Sunderland &mdash; Tyne&ndash;Wear derby</span></div>
+      <div class="dueitem"><span class="t">23:30 WIB</span><span>Tottenham v Arsenal &mdash; North London derby</span></div>
+      <div class="dueitem"><span class="t">TONIGHT</span><span>Gambia result &mdash; Barrow seeks a 3rd term</span></div>
+      <div class="dueitem"><span class="t">TODAY</span><span>Chess Game 10 &mdash; Gukesh has White</span></div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <h5>THE DAY SO FAR &mdash; WIB</h5>
+    <div class="ticks">
+      <div class="tick"><b>00:30</b>Forest 0&ndash;0 Brighton</div>
+      <div class="tick"><b>03:00</b>Brentford 1&ndash;1 Man City</div>
+      <div class="tick"><b>05:00</b>Asahi: Fuji climb curbs</div>
+      <div class="tick"><b>08:05</b>Bitcoin $43,135</div>
+      <div class="tick"><b>20:00</b>F1 Abu Dhabi GP</div>
+      <div class="tick"><b>21:00</b>Newcastle&ndash;Sunderland</div>
+      <div class="tick"><b>23:30</b>Spurs&ndash;Arsenal</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>SOURCES</b> &mdash; US Army &middot; Reuters &middot; AP &middot; Pakistan Times &middot; Al Mayadeen &middot; Sky Sports &middot; Straits Times &middot; The Hindu &middot; Asahi Shimbun &middot; Rio Times &middot; CoinGecko &middot; FIDE. Prices as of 01:05 UTC, 6 Dec 2026 unless noted.<br>
+    <b>NOT TODAY &mdash; CHECKED AND LEFT OUT</b> &mdash; Fujian fire (4 Dec) &middot; Zaporizhzhia drone (5 Dec) &middot; Waltz (5 Dec) &middot; MI6: 600,000 killed (5 Dec) &middot; Henna (3 Dec) &middot; F-16 down (4 Dec) &middot; WBBL final (5 Dec) &middot; New Asia Forum (4 Dec).
+  </div>
+
+</div>
+</body>
+</html>
